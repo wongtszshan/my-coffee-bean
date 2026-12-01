@@ -320,14 +320,14 @@ document.addEventListener("click",e=>{const m=e.target.closest&&e.target.closest
 
 let stackIdx=0,stackIds=[],drag=null;
 function stackCard(b){const lots=db.lots.filter(l=>l.beanId===b.id),stock=lots.reduce((s,l)=>s+Math.max(0,remaining(l.id)),0),original=lots.reduce((s,l)=>s+Number(l.weight||0),0);return '<article class="scard" data-id="'+b.id+'" style="'+toneVars(b.id)+'" role="button" aria-label="'+esc(b.name)+'，查看详情" onkeydown="stackKey(event,\''+b.id+'\')"><div class="scover">'+(b.photo?'<img src="'+b.photo+'" alt="" draggable="false">':'<span class="sinitial">'+esc(initial(b.name))+'</span>')+'<span class="scount"></span></div><div class="sbody"><div class="eyebrow">'+esc(b.country||"COFFEE")+" · "+esc(b.region||"ORIGIN")+'</div><h3>'+esc(b.name)+'</h3><div class="mini muted">'+esc(b.roaster||"未填写烘焙商")+'</div><div>'+pill(b.process)+pill(b.roast)+'</div>'+beanRestBadge(b)+'<div class="stockline"><span><b>'+fmt(stock)+'</b> g 库存</span><span>'+lots.length+' 个批次</span></div><div class="meter"><span style="width:'+Math.min(100,Math.max(0,original?stock/original*100:0))+'%"></span></div></div></article>'}
-function beanStack(list){stackIds=list.map(b=>b.id);if(stackIdx>=stackIds.length)stackIdx=0;const many=list.length>1;return '<div class="stackwrap"><div class="stack" id="beanStack"'+(many?'':' style="height:380px"')+'>'+list.map(stackCard).join("")+'</div>'+(many?'<div class="stacknav"><button type="button" class="stackbtn" onclick="stackGo(-1)" aria-label="上一包">‹</button><div class="stackdots" id="stackDots" aria-live="polite"></div><button type="button" class="stackbtn" onclick="stackGo(1)" aria-label="下一包">›</button></div><p class="stackhint">左右滑动换一包 · 点卡片看详情</p>':'')+'</div>'}
+function beanStack(list){stackIds=list.map(b=>b.id);if(stackIdx>=stackIds.length)stackIdx=0;const many=list.length>1;return '<div class="stackwrap"><div class="stack" id="beanStack"'+(many?'':' style="height:380px"')+'>'+list.map(stackCard).join("")+'</div>'+(many?'<div class="stacknav"><button type="button" class="stackbtn" onclick="stackGo(-1)" aria-label="上一包">‹</button><div class="stackdots" id="stackDots" aria-live="polite"></div><button type="button" class="stackbtn" onclick="stackGo(1)" aria-label="下一包">›</button></div><p class="stackhint">← 左滑下一包 · 右滑上一包 → · 点卡片看详情</p>':'')+'</div>'}
 function layoutStack(){const el=$("#beanStack");if(!el)return;const n=stackIds.length;el.querySelectorAll(".scard").forEach((c,i)=>{const pos=(i-stackIdx+n)%n;c.dataset.pos=String(Math.min(pos,3));c.style.zIndex=String(n-pos);c.tabIndex=pos===0?0:-1;c.setAttribute("aria-hidden",pos===0?"false":"true");const k=c.querySelector(".scount");if(k)k.textContent=n>1?(i+1)+" / "+n:"在喝"});const d=$("#stackDots");if(d)d.innerHTML=n<=8?stackIds.map((_,i)=>'<span class="'+(i===stackIdx?"on":"")+'"></span>').join(""):(stackIdx+1)+" / "+n}
 function topCard(){return document.querySelector('#beanStack .scard[data-pos="0"]')}
 function initStack(){const el=$("#beanStack");if(!el)return;layoutStack();el.onpointerdown=stackDown}
 function stackDown(e){const c=e.target.closest(".scard");if(!c||c.dataset.pos!=="0"||(e.pointerType==="mouse"&&e.button!==0))return;drag={c,x:e.clientX,dx:0,moved:false};c.style.transition="none";try{c.setPointerCapture(e.pointerId)}catch(_){}c.onpointermove=stackMove;c.onpointerup=stackUp;c.onpointercancel=stackCancel}
 function stackMove(e){if(!drag)return;drag.dx=e.clientX-drag.x;if(Math.abs(drag.dx)>6)drag.moved=true;if(drag.moved)drag.c.style.transform="translateX("+drag.dx+"px) rotate("+(drag.dx/18).toFixed(2)+"deg)"}
 function stackRelease(c){c.onpointermove=c.onpointerup=c.onpointercancel=null;c.style.transition=""}
-function stackUp(){if(!drag)return;const {c,dx,moved}=drag;drag=null;stackRelease(c);if(!moved){c.style.transform="";viewBean(c.dataset.id);return}if(Math.abs(dx)>80&&stackIds.length>1)flyOut(c,dx>0?1:-1);else c.style.transform=""}
+function stackUp(){if(!drag)return;const {c,dx,moved}=drag;drag=null;stackRelease(c);if(!moved){c.style.transform="";viewBean(c.dataset.id);return}if(Math.abs(dx)>80&&stackIds.length>1){if(dx<0)flyOut(c,-1);else{c.style.transform="";stackGo(-1)}}else c.style.transform=""}
 function stackCancel(){if(!drag)return;const c=drag.c;drag=null;stackRelease(c);c.style.transform=""}
 function flyOut(c,side){c.style.transform="translateX("+(side*130)+"%) rotate("+(side*20)+"deg)";c.style.opacity="0";setTimeout(()=>{c.style.transition="none";stackIdx=(stackIdx+1)%stackIds.length;layoutStack();c.style.transform="";c.style.opacity="";void c.offsetWidth;c.style.transition=""},280)}
 function stackGo(dir){const n=stackIds.length;if(n<2)return;if(dir>0){const c=topCard();if(c)flyOut(c,-1);return}stackIdx=(stackIdx-1+n)%n;const c=document.querySelectorAll("#beanStack .scard")[stackIdx];layoutStack();if(c){c.style.transition="none";c.style.transform="translateX(-120%) rotate(-16deg)";void c.offsetWidth;c.style.transition="";c.style.transform=""}topCard()?.focus({preventScroll:true})}
@@ -393,7 +393,7 @@ function openSettings(){
  '<details class="card"><summary class="settings-heading">⚙ 高级连接设置</summary><p class="hint">仅首次连接或更换凭证需要调整，口令勿公开。</p>'+field("Worker 地址","apiBaseInput",apiBase,"url","https://your-worker.workers.dev")+
  '<div class="fg"><label>同步口令</label><input class="field" id="apiKeyInput" type="password" placeholder="留空沿用当前口令"></div>'+
  '<label class="mini"><input id="rememberApi" type="checkbox" '+(localStorage.getItem("coffee.api.remember")==="yes"?"checked":"")+' /> 在本设备记住口令（风险高于每次输入）</label>'+
- '<div class="toolbar"><button class="btn secondary" onclick="connectCloud()">保存连接并检查</button><button class="btn ghost" onclick="pullCloud()">从私库读取</button><button class="btn ghost" onclick="pushCloud()">上传本机并覆盖云端</button></div><p id="cloudStatus" class="hint"></p></details><p class="hint" style="text-align:center">Coffee Archive v1.9.0</p>');
+ '<div class="toolbar"><button class="btn secondary" onclick="connectCloud()">保存连接并检查</button><button class="btn ghost" onclick="pullCloud()">从私库读取</button><button class="btn ghost" onclick="pushCloud()">上传本机并覆盖云端</button></div><p id="cloudStatus" class="hint"></p></details><p class="hint" style="text-align:center">Coffee Archive v1.9.1</p>');
  updateSyncUI();
 }
 function apiStatus(t){const el=$("#cloudStatus");if(el)el.textContent=t;toast(t);updateSyncUI()}
@@ -527,7 +527,7 @@ async function recognizeCoffee(){
 }
 
 // App code version is independent of coffee-data.json in the private repository.
-const APP_VERSION="1.9.0";
+const APP_VERSION="1.9.1";
 let updateCheckBusy=false, lastVersionCheck=0;
 function showAppUpdateBanner(){
   if(document.getElementById("appUpdateNotice"))return;

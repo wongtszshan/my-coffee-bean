@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.9.1",
   "released": "2026-12-01",
-  "notes": "Coffee-bean mascot (blinks, eyes follow touch, squish on tap) and swipeable bean stack on home. No data/sync/AI changes."
+  "notes": "Swipe left = next bean, swipe right = previous bean (matches arrow buttons)."
 }
