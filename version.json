@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "released": "2026-12-01",
-  "notes": "Visual refresh: colour-block cards, floating nav, new brew/recipe detail tiles. No changes to coffee data, sync or AI logic."
+  "notes": "Coffee-bean mascot (blinks, eyes follow touch, squish on tap) and swipeable bean stack on home. No data/sync/AI changes."
 }
