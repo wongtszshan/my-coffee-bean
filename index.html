@@ -1,57 +1,244 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f3eb"><meta name="description" content="私人咖啡豆收藏、冲煮记录与配方手册"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icon.svg"><title>Coffee Archive — 我的咖啡手册</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FBF4E8"><meta name="description" content="私人咖啡豆收藏、冲煮记录与配方手册"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icon.svg"><title>Coffee Archive — 我的咖啡手册</title>
 <style>
-:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Noto Sans SC",system-ui,sans-serif;color:#302b25;background:#f6f3eb;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:980px;margin:auto;min-height:100dvh}.top{display:flex;justify-content:space-between;align-items:center;padding:23px 22px 13px}.brand{font-family:Georgia,serif;letter-spacing:-.6px;font-size:24px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2.2px;color:#8c8274}.muted{color:#81796e}.top button,.iconbtn{border:0;background:transparent;color:inherit;font-size:22px}.main{padding:10px 20px 105px}.hero{padding:24px 0 20px;border-bottom:1px solid #d9d1c3}.hero h1{font:normal 36px/1.12 Georgia,serif;letter-spacing:-1.2px;margin:9px 0}.stats{display:flex;gap:0;padding:24px 0}.stat{flex:1;padding-left:15px;border-left:1px solid #d7cec0}.stat:first-child{padding-left:0;border:0}.stat b{font:normal 28px Georgia,serif}.stat small{display:block;color:#847a6c;font-size:11px;margin-top:5px}.sectionhead{display:flex;justify-content:space-between;align-items:baseline;margin:17px 0}.sectionhead h2{font:normal 23px Georgia,serif;margin:0}.sectionhead button,.link{border:0;background:none;color:#786b55;text-decoration:underline;font-size:12px}.card{border:1px solid #ddd5c9;border-radius:13px;background:#faf8f3;padding:17px;margin:12px 0}.bean{display:flex;gap:16px;align-items:center}.beanpic{width:88px;height:108px;border-radius:8px;flex-shrink:0;object-fit:cover;background:linear-gradient(140deg,#cec4b2,#a18c73)}.beanpic.placeholder{display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:29px}.bean h3{margin:4px 0;font:normal 22px Georgia,serif}.chip{display:inline-block;font-size:11px;padding:5px 8px;margin:3px 3px 0 0;border-radius:20px;background:#eee9df;color:#655d51}.mini{font-size:12px;line-height:1.7}.meter{height:5px;border-radius:9px;background:#e5e0d5;margin-top:11px;overflow:hidden}.meter span{display:block;background:#89957b;height:100%}.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:17px 0}.action{background:#eae5d9;border:0;text-align:left;padding:19px;border-radius:12px;color:#3c372f}.action strong{display:block;font-size:15px;margin-top:12px}.action small{display:block;color:#857b6e;margin-top:4px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#f6f3ebed;backdrop-filter:blur(16px);border-top:1px solid #ded7cb;z-index:10;display:flex;justify-content:center;padding:10px 6px max(10px,env(safe-area-inset-bottom))}.navinner{display:flex;width:100%;max-width:750px}.navitem{border:0;background:none;color:#8b8174;flex:1;font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}.navitem i{font-size:22px;font-style:normal}.navitem.active{color:#354735;font-weight:700}.btn{border:0;border-radius:10px;background:#344438;color:white;padding:13px 16px;font-weight:600}.btn.secondary{background:#e7e2d7;color:#3e3a32}.btn.ghost{background:transparent;color:#665b4c;border:1px solid #d9d1c3}.btn.full{width:100%}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}.field{width:100%;border:1px solid #dcd4c7;background:#fffdfa;color:#292820;padding:12px 13px;border-radius:10px;outline-color:#89957b}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg{margin:13px 0}.fg label{display:block;font-size:12px;color:#726a5d;margin-bottom:6px}.hint{font-size:11px;color:#938a7e;line-height:1.6}.tabs{display:flex;gap:6px;margin:15px 0}.tabs button{border:0;background:#e9e3d8;padding:10px 14px;border-radius:9px;color:#6f6559;flex:1}.tabs button.selected{background:#3b4c3e;color:white}.sheet{position:fixed;inset:0;background:#f6f3eb;z-index:20;overflow-y:auto;padding:22px max(20px,calc((100vw - 760px)/2)) 70px}.sheethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.sheethead h2{font:normal 28px Georgia,serif;margin:4px 0}.sheethead button{border:0;background:none;font-size:22px}.notice{border-radius:9px;background:#ece8db;padding:12px;font-size:12px;color:#655e50;margin:12px 0;line-height:1.7}.listline{padding:13px 0;border-bottom:1px solid #e2dbcf;display:flex;justify-content:space-between;gap:12px}.empty{text-align:center;padding:40px 18px;color:#8a8074}.empty b{display:block;font:normal 22px Georgia,serif;color:#4a433b;margin:10px}.timer{font:normal 66px Georgia,serif;text-align:center;padding:24px}.round{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e8e3d7;color:#344438}.photo{width:100%;height:185px;object-fit:cover;border-radius:10px;margin:8px 0}.danger{color:#a14d40}.search{width:100%}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wrap{display:flex;gap:6px;flex-wrap:wrap}.break{white-space:pre-wrap}.splash{position:fixed;inset:0;z-index:90;background:#ede8dd;display:grid;place-items:center;text-align:center;transition:opacity .35s}.splash.hide{opacity:0;pointer-events:none}.splash img{width:min(75vw,310px);max-height:65vh}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#344438;color:white;border-radius:12px;padding:12px 20px;z-index:80;max-width:90%;font-size:13px}.hidden{display:none!important}@media(min-width:720px){.main{padding-left:40px;padding-right:40px}.cardlist{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cardlist>.card{margin:0}.hero h1{font-size:46px}.actions{max-width:540px}}@media(max-width:400px){.beanpic{width:70px;height:93px}.formrow{grid-template-columns:1fr}.brand{font-size:21px}}
+/* ===== v1.8.0 Visual refresh — colour blocks, rounded cards, floating nav. Logic untouched. ===== */
+:root{
+ --bg:#FBF4E8;--paper:#FFFDF9;--ink:#28211C;--ink2:#4D4239;--muted:#8C8074;--line:#EEE3D2;
+ --esp:#2B231F;--cream:#FFF6E6;--danger:#BE4F3D;
+ --coral:#EF7F78;--coral-s:#FDE3DE;
+ --mustard:#F4B63F;--mustard-s:#FDF0CC;
+ --teal:#2F7A68;--teal-s:#D9EEE6;
+ --lav:#A497F0;--lav-s:#ECE8FD;
+ --peach:#F5A266;--peach-s:#FDE7D5;
+ --r-lg:26px;--r-md:18px;
+ --shadow:0 1px 2px rgba(70,45,20,.05),0 10px 26px -16px rgba(70,45,20,.28);
+ font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+ color:var(--ink);background:var(--bg);font-synthesis:none;-webkit-tap-highlight-color:transparent
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.45}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
-/* Mobile viewport: prevent lateral rubber-band displacement and content-induced overflow */
+.app{max-width:980px;margin:auto;min-height:100dvh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 4px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.brand .dot{color:var(--coral)}
+.eyebrow{font-size:10.5px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);font-weight:700}
+.muted{color:var(--muted)}
+.top button,.iconbtn{width:46px;height:46px;border-radius:50%;border:0;background:var(--paper);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink);flex-shrink:0}
+.main{padding:8px 18px calc(124px + env(safe-area-inset-bottom))}
+.main>*{animation:rise .38s cubic-bezier(.2,.8,.2,1) both}
+.main>*:nth-child(2){animation-delay:.03s}.main>*:nth-child(3){animation-delay:.06s}.main>*:nth-child(4){animation-delay:.09s}.main>*:nth-child(n+5){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--teal);color:var(--cream);border-radius:var(--r-lg);padding:22px 20px 22px;margin:10px 0 12px;border:0}
+.hero .eyebrow{color:#CBE5DA}
+.hero h1{position:relative;font-size:clamp(25px,6.6vw,34px);line-height:1.12;font-weight:800;letter-spacing:-.8px;margin:10px 0 8px;max-width:68%}
+.hero .sub{position:relative;color:#DCEFE7;font-size:13px;max-width:72%}
+.hero-deco{position:absolute;right:-34px;top:-26px;width:170px;height:170px;pointer-events:none}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0;padding:0}
+.stat{border-radius:var(--r-md);padding:13px 12px 13px;background:var(--coral-s);min-width:0;border:0}
+.stat:nth-child(2){background:var(--mustard-s)}.stat:nth-child(3){background:var(--lav-s)}
+.stat .si{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);margin-bottom:12px;color:var(--ink2)}
+.stat .si svg.ic{width:18px;height:18px}
+.stat b{display:block;font-size:clamp(25px,7.4vw,34px);font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1}
+.stat small{display:block;color:var(--ink2);font-size:11.5px;margin-top:6px;font-weight:600}
+
+/* Big action cards */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.action{position:relative;overflow:hidden;border:0;text-align:left;padding:16px;border-radius:var(--r-lg);color:var(--ink);background:var(--mustard);min-height:136px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:transform .15s}
+.action.t2{background:var(--lav)}.action.t3{background:var(--coral)}.action.t4{background:var(--peach)}
+.action::after{content:"";position:absolute;right:-26px;bottom:-30px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.2);pointer-events:none}
+.action .round{width:44px;height:44px;border-radius:50%;background:var(--esp);color:#fff;display:grid;place-items:center}
+.action strong{display:block;font-size:16px;font-weight:800;margin:0}
+.action small{display:block;color:rgba(40,33,28,.72);font-size:12px;margin-top:3px}
+
+/* Section heads */
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 2px 10px}
+.sectionhead h2{font-size:19px;font-weight:800;margin:0;letter-spacing:-.3px}
+.sectionhead button{border:0;background:var(--paper);box-shadow:var(--shadow);border-radius:999px;padding:8px 14px;min-height:38px;font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.link{border:0;background:none;color:var(--teal);font-weight:700;font-size:13px;text-decoration:none;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+
+/* Cards */
+.card{background:var(--paper);border:0;border-radius:var(--r-lg);padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card.bean{display:flex;gap:14px;align-items:center;padding:12px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.bean{display:flex;gap:14px;align-items:center}
+.beanbody{flex:1;min-width:0}
+.beanpic{width:86px;height:110px;border-radius:18px;flex-shrink:0;object-fit:cover;background:var(--ts,var(--peach-s))}
+.beanpic.placeholder{display:grid;place-items:center;color:var(--esp);font-size:36px;font-weight:800;background:radial-gradient(circle at 78% 20%,var(--t,var(--peach)) 0 20px,transparent 21px),radial-gradient(circle at 18% 88%,rgba(255,255,255,.7) 0 12px,transparent 13px),var(--ts,var(--peach-s))}
+.bean h3{margin:3px 0 1px;font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.2px}
+.chip{display:inline-block;font-size:11px;font-weight:650;padding:4px 9px;margin:6px 4px 0 0;border-radius:999px;background:var(--ts,#F3ECE0);color:var(--ink2)}
+.chip.s-new{background:var(--mustard-s);color:#8A600E}.chip.s-open{background:var(--teal-s);color:var(--teal)}.chip.s-frozen{background:var(--lav-s);color:#5B4CC0}.chip.s-done{background:#EFE9DF;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;margin-top:7px}
+.badge.ready{background:var(--teal-s);color:var(--teal)}.badge.wait{background:var(--mustard-s);color:#8A600E}.badge.none{background:#F3ECE0;color:var(--muted)}
+.stockline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;color:var(--muted)}
+.stockline b{font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.meter{height:8px;border-radius:9px;background:#F1E8DA;margin-top:6px;overflow:hidden}
+.meter span{display:block;background:var(--t,var(--teal));height:100%;border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mini{font-size:12px;line-height:1.7}
+
+/* Rows (brews / recipes) */
+.row{width:100%;display:flex;align-items:center;gap:12px;border:0;background:var(--paper);border-radius:var(--r-md);padding:11px 14px 11px 11px;margin:8px 0;box-shadow:var(--shadow);text-align:left;color:inherit;min-height:66px;transition:transform .15s}
+.row .ri{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;background:var(--ts,var(--mustard-s));color:var(--esp)}
+.row .rt{flex:1;min-width:0}
+.row strong{display:block;font-size:14.5px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .chev{color:#C2B5A4;font-size:22px;line-height:1}
+
+/* Key/value tiles */
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.kv>div{background:var(--paper);border-radius:16px;padding:12px 13px;box-shadow:var(--shadow);min-width:0}
+.kv small{display:block;font-size:11px;color:var(--muted);font-weight:650}
+.kv b{display:block;font-size:16px;margin-top:4px;font-weight:800;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kv .wide{grid-column:1/-1}
+.kv .hl{background:var(--esp);color:var(--cream);box-shadow:none}.kv .hl small{color:#C9B8A5}.kv .hl b{font-size:24px;letter-spacing:-.5px}
+.kv .c1{background:var(--coral-s);box-shadow:none}.kv .c2{background:var(--mustard-s);box-shadow:none}.kv .c3{background:var(--lav-s);box-shadow:none}.kv .c4{background:var(--teal-s);box-shadow:none}
+
+/* Buttons & inputs */
+.btn{border:0;border-radius:16px;background:var(--esp);color:#fff;padding:12px 18px;font-weight:700;min-height:46px;transition:transform .12s,filter .12s}
+.btn.secondary{background:var(--mustard-s);color:#6E4C0B}
+.btn.ghost{background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost.danger{color:var(--danger)}
+.btn.full{width:100%;min-height:54px;font-size:15px;margin-top:8px}
+.btn:hover:not(:disabled){filter:brightness(1.05)}
+.btn:active:not(:disabled),.action:active,.row:active,.card.bean:active,.navitem:active,.sectionhead button:active,.iconbtn:active,.top button:active{transform:scale(.97)}
+@media(hover:hover){.card.bean:hover,.row:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(70,45,20,.05),0 16px 30px -16px rgba(70,45,20,.35)}.action:hover{transform:translateY(-2px)}}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.field{width:100%;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:12px 14px;border-radius:14px;min-height:48px;outline:none;transition:border-color .15s,box-shadow .15s}
+.field:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-s)}
+textarea.field{min-height:92px;resize:vertical;line-height:1.55}
+select.field{-webkit-appearance:none;appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238C8074' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center/18px}
+input[type=file].field{padding:10px;background:var(--paper)}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{margin:13px 0}
+.fg label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.6}
+.searchbox{position:relative;margin-top:4px}
+.searchbox svg.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);width:19px;height:19px;pointer-events:none}
+.searchbox .field{padding-left:42px;border-radius:999px;border-color:transparent;box-shadow:var(--shadow);background:var(--paper)}
+.searchbox .field:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-s)}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--paper);border-radius:999px;box-shadow:var(--shadow);margin:14px 0}
+.tabs button{border:0;background:transparent;padding:10px 14px;border-radius:999px;color:var(--muted);flex:1;font-weight:700;min-height:42px;transition:background .2s,color .2s}
+.tabs button.selected{background:var(--esp);color:#fff}
+
+/* Sheets */
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) max(18px,calc((100vw - 760px)/2)) calc(60px + env(safe-area-inset-bottom));animation:sheetIn .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.sheethead{position:sticky;top:calc(-10px - env(safe-area-inset-top));z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;background:linear-gradient(var(--bg) 82%,rgba(251,244,232,0))}
+.sheethead>div{min-width:0}
+.sheethead h2{font-size:clamp(21px,5.6vw,26px);font-weight:800;margin:3px 0 0;letter-spacing:-.5px;line-height:1.2}
+.sheethead button{width:46px;height:46px;border-radius:50%;border:0;background:var(--paper);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink);flex-shrink:0}
+.sheet>h2,.detail-title{font-size:clamp(22px,6vw,28px);font-weight:800;letter-spacing:-.5px;margin:8px 0 4px;line-height:1.2}
+.notice{border-radius:16px;background:var(--peach-s);padding:12px 14px;font-size:12.5px;color:#7A4A22;margin:12px 0;line-height:1.7}
+.listline{padding:12px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px}
+.listline:last-child{border-bottom:0}
+.empty{text-align:center;padding:28px 18px;color:var(--muted);background:var(--paper);border-radius:var(--r-lg);border:2px dashed var(--line);font-size:13px}
+.empty .ei{width:62px;height:62px;margin:0 auto 4px;border-radius:50%;background:var(--mustard-s);display:grid;place-items:center;color:#8A600E}
+.empty b{display:block;font-size:17px;font-weight:800;color:var(--ink);margin:10px}
+.ai-card{background:var(--lav-s);box-shadow:none}
+.ai-card .eyebrow{color:#6A5CC9}
+.bean-cover{position:relative;border-radius:var(--r-lg);overflow:hidden;margin:4px 0 12px}
+.bean-cover .photo{margin:0;height:220px;border-radius:0;display:block}
+.bean-cover.placeholder{height:150px;display:grid;place-items:center;font-size:64px;font-weight:800;color:var(--esp);background:radial-gradient(circle at 85% 20%,var(--t) 0 46px,transparent 47px),radial-gradient(circle at 12% 85%,rgba(255,255,255,.7) 0 26px,transparent 27px),var(--ts)}
+.lotcard .lothead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lotcard .lothead strong{font-size:16px;font-weight:800}
+.lotcard .lotnum{display:flex;align-items:baseline;gap:6px;margin-top:10px}
+.lotcard .lotnum b{font-size:28px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.timer-card{background:var(--esp);color:var(--cream);text-align:center;padding:20px 16px}
+.timer-card .eyebrow{color:#C9B8A5}
+.timer{font-size:clamp(54px,17vw,80px);font-weight:800;letter-spacing:-2px;text-align:center;padding:14px 0 6px;font-variant-numeric:tabular-nums;line-height:1.05;transition:color .3s}
+.timer.running{color:var(--mustard)}
+.timer-card .btn.secondary{background:var(--mustard);color:var(--esp)}
+.timer-card .btn.ghost{color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.timer-card .hint{color:#B6A592}
+.round{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--esp);color:#fff}
+.photo{width:100%;height:190px;object-fit:cover;border-radius:18px;margin:8px 0}
+.danger{color:var(--danger)}
+.search{width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wrap{display:flex;gap:6px;flex-wrap:wrap}.wrap .chip{margin:0}
+.break{white-space:pre-wrap;line-height:1.7}
+.settings-heading{font-size:16px;font-weight:800;margin-bottom:7px}
+details.card>summary{cursor:pointer;list-style:none;min-height:30px;display:flex;align-items:center;justify-content:space-between}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"›";font-size:22px;color:var(--muted);transition:transform .2s}
+details.card[open]>summary::after{transform:rotate(90deg)}
+details.card[open]>summary{margin-bottom:12px}
+.sync-title{font-size:16px;font-weight:800;margin-bottom:7px}
+#syncDetails .listline{font-size:12.5px}
+#syncDetails .listline b{text-align:right;max-width:55%;overflow-wrap:anywhere}
+
+/* Splash, toast, floating nav */
+.splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;text-align:center;transition:opacity .35s}
+.splash.hide{opacity:0;pointer-events:none}
+.splash img{width:min(75vw,310px);max-height:65vh}
+.toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--esp);color:#fff;border-radius:999px;padding:12px 20px;z-index:80;max-width:90%;font-size:13px;font-weight:600;box-shadow:0 12px 30px -10px rgba(43,35,31,.6);animation:pop .3s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{opacity:0;transform:translate(-50%,12px) scale(.94)}to{opacity:1;transform:translate(-50%,0)}}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;padding:18px 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(to top,var(--bg) 45%,rgba(251,244,232,0))}
+.navinner{pointer-events:auto;display:flex;gap:4px;width:100%;max-width:440px;background:var(--esp);border-radius:999px;padding:6px;box-shadow:0 14px 34px -12px rgba(43,35,31,.6)}
+.navitem{border:0;background:none;color:#BBA996;flex:1;min-width:0;min-height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:750;transition:flex .3s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.navitem span{display:none;white-space:nowrap}
+.navitem.active{background:var(--cream);color:var(--esp);flex:1.7}
+.navitem.active span{display:inline}
+.hidden{display:none!important}
+
+/* Sync status row on home */
+#syncOverview{display:block;width:100%;min-width:0;max-width:100%;margin:0}
+#syncOverview>.sync-line{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;column-gap:12px;width:100%;min-width:0;max-width:100%;min-height:54px;margin:0;padding:10px 14px 10px 12px;border:0;border-radius:var(--r-md);background:var(--paper);box-shadow:var(--shadow);color:var(--ink2);cursor:pointer;text-align:left;font:inherit;-webkit-appearance:none;appearance:none}
+.sync-line-indicator{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#F1EBE1;color:var(--muted);font-size:13px;font-weight:800;line-height:1}
+.status-synced .sync-line-indicator{background:var(--teal-s);color:var(--teal)}
+.status-conflict .sync-line-indicator,.status-failed .sync-line-indicator{background:var(--coral-s);color:var(--danger)}
+.status-pending .sync-line-indicator,.status-syncing .sync-line-indicator,.status-checking .sync-line-indicator{background:var(--mustard-s);color:#8A600E}
+.sync-line-content{display:flex;min-width:0;flex-direction:column;gap:1px}
+.sync-line-content strong{font-size:13px;font-weight:750;color:var(--ink)}
+.sync-line-content small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.sync-line-action{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sync-line-action span{margin-left:4px;font-size:18px;vertical-align:-2px}
+#syncOverview>.sync-line:focus-visible,button:focus-visible,.card.bean:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
+
+/* Layout */
+@media(min-width:720px){
+ .main{padding-left:36px;padding-right:36px}.top{padding-left:36px;padding-right:36px}
+ .cardlist{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cardlist>.card{margin:0}
+ .hero{padding:30px 30px 30px}.hero h1{font-size:38px}.hero-deco{width:220px;height:220px;right:-20px;top:-30px}
+ .stats{gap:12px}.actions{gap:12px}
+ .kv{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:400px){.beanpic{width:74px;height:96px}.brand{font-size:20px}.action{min-height:124px;padding:14px}.stat{padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Mobile viewport safety (kept from v1.5.1) */
 html,body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 .app{width:100%;max-width:980px;overflow-x:clip}
-.main,.sheet{max-width:100%;min-width:0}
-.sheet{width:100%;overflow-x:clip;overscroll-behavior-x:none}
-.bottom{width:100%;max-width:100%;overflow-x:clip}
-.navinner,.card,.bean,.listline,.toolbar,.fg,.grid2,.formrow{min-width:0;max-width:100%}
-.bean>div:last-child,.listline>div,.toolbar>*{min-width:0}
+html,body,#modal,.app,.main,.sheet{min-width:0}
+.sheet{left:0;right:0;width:100%;max-width:100vw;overflow-x:hidden;overscroll-behavior-x:none}
+.sheet>*{max-width:100%;min-width:0}
+.navinner,.card,.bean,.listline,.toolbar,.fg,.grid2,.formrow,.row{min-width:0;max-width:100%}
+.listline>div,.toolbar>*{min-width:0}
 .card,.listline,.notice,.hint{overflow-wrap:anywhere}
 img,svg,video,canvas{max-width:100%}
-@media(max-width:600px){.formrow{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{max-width:100%}.tabs button{min-width:0}.field{min-width:0}}
-
-/* v1.5.1: intrinsic sizing fixes for iOS Safari / standalone PWA */
-html,body,#modal,.app,.main,.sheet{box-sizing:border-box;min-width:0}
-.sheet{left:0;right:0;max-width:100vw;overflow-x:hidden}
-.sheet>*{max-width:100%;min-width:0}
-.formrow,.grid2{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0}
+.formrow,.grid2{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
 .formrow>.fg,.grid2>*{min-width:0;width:100%;max-width:100%}
-.fg,.fg .field,.card,.toolbar{box-sizing:border-box;min-width:0;max-width:100%}
-.field{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
-input[type="date"].field,input[type="datetime-local"].field{min-width:0;min-height:46px;-webkit-appearance:none;appearance:none}
+.field{display:block;min-width:0;max-width:100%}
+input[type="date"].field,input[type="datetime-local"].field{min-height:48px;-webkit-appearance:none;appearance:none}
 input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0}
-select.field{min-width:0;text-overflow:ellipsis;white-space:nowrap}
+select.field{text-overflow:ellipsis;white-space:nowrap}
 .toolbar>.field{flex:1 1 190px!important;min-width:0!important;max-width:100%!important}
 .toolbar>.btn{flex:0 1 auto;max-width:100%}
-.timer{font-size:clamp(42px,13vw,66px);max-width:100%;overflow:hidden}
+.timer{max-width:100%;overflow:hidden}
 .sheethead h2{overflow-wrap:anywhere}
-@media(max-width:400px){.formrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bean h3{font-size:clamp(16px,4.8vw,18px);overflow-wrap:anywhere}.card.bean{align-items:flex-start}.listline>*{min-width:0;overflow-wrap:anywhere}.tabs button{min-width:0}.sheet .toolbar{align-items:stretch}.sheet .toolbar .btn{flex:1 1 auto}#syncOverview>.sync-line{grid-template-columns:30px minmax(0,1fr) 16px}.sync-line-action{font-size:0}.sync-line-action span{font-size:20px;margin:0}}
 @media(max-width:340px){.formrow{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.bean h3{font-size:clamp(17px,5vw,22px);overflow-wrap:anywhere}.stat{min-width:0}.stat b{font-size:clamp(20px,6vw,28px)}.card.bean{align-items:flex-start}.listline>*{min-width:0;overflow-wrap:anywhere}.sheet{padding-bottom:calc(85px + env(safe-area-inset-bottom))}}\n.sync-banner{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid #dcd4c7;border-radius:12px;background:#faf8f3;padding:13px;color:#344438;margin:13px 0;cursor:pointer}.sync-banner>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.sync-banner strong{font-size:13px}.sync-banner small{font-size:11px;color:#81796e;overflow-wrap:anywhere}.sync-symbol{font-size:21px}.status-synced{background:#eef3ed;border-color:#bacbbc}.status-failed,.status-conflict,.status-pending{background:#f8f0e2;border-color:#dfc8a0}.sync-title,.settings-heading{font-size:16px;font-weight:650;margin-bottom:7px}#syncDetails .listline{font-size:12px}#syncDetails .listline b{text-align:right;max-width:55%;overflow-wrap:anywhere}details.card>summary{cursor:pointer}details.card[open]>summary{margin-bottom:12px} @media(max-width:520px){.sync-banner{padding:11px}.sheet .toolbar{align-items:stretch}.sheet .toolbar .btn{min-height:40px}}\n
-/* v1.7.2: integrated full-width status row, not an isolated square card. */
-#syncOverview{display:block;width:100%;min-width:0;max-width:100%;margin:0;box-sizing:border-box}
-#syncOverview > .sync-line{display:grid!important;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;column-gap:12px;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:48px;margin:0!important;padding:11px 2px!important;border:0!important;border-bottom:1px solid #ddd7ca!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#504d45;cursor:pointer;text-align:left;font:inherit;appearance:none;-webkit-appearance:none}
-.sync-line-indicator{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#ece9e0;color:#827a6b;font-size:12px;font-weight:700;line-height:1}
-.status-synced .sync-line-indicator{background:#e5ede2;color:#426b4a}
-.status-conflict .sync-line-indicator,.status-failed .sync-line-indicator{background:#f6e8dc;color:#a05d43}
-.status-pending .sync-line-indicator{background:#f5eddf;color:#95743d}
-.sync-line-content{display:flex;min-width:0;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.sync-line-content strong{font-size:12px;font-weight:650;line-height:1.5}
-.sync-line-content small{font-size:11px;color:#91877b;line-height:1.5;min-width:0;overflow-wrap:anywhere}
-.sync-line-action{font-size:11px;color:#8d806d;white-space:nowrap}
-.sync-line-action span{margin-left:5px;font-size:16px;vertical-align:-1px}
-#syncOverview>.sync-line:hover{background:rgba(125,112,91,.035)!important}
-#syncOverview>.sync-line:focus-visible{outline:2px solid #7c927e!important;outline-offset:2px}
-@media(max-width:600px){#syncOverview>.sync-line{grid-template-columns:20px minmax(0,1fr) 14px;gap:9px;padding:10px 0!important;min-height:52px}.sync-line-content{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.sync-line-content strong{font-size:12px}.sync-line-content small{font-size:10.5px}.sync-line-action{font-size:0}.sync-line-action span{font-size:17px;margin-left:0}}
-
+.bottom .navinner{max-width:440px}
 </style></head><body>
 <div id="splash" class="splash"><div><img src="./assets/splash.svg" alt="Coffee Archive"><p class="eyebrow">YOUR PRIVATE COFFEE JOURNAL</p></div></div>
-<div class="app"><header class="top"><div><div class="eyebrow">PERSONAL COFFEE COLLECTION</div><div class="brand">Coffee Archive<span style="color:#ad9d81">.</span></div></div><button onclick="openSettings()" aria-label="设置">⚙</button></header><main class="main" id="main"></main></div><nav class="bottom"><div class="navinner" id="nav"></div></nav><div id="modal"></div><div id="toastarea"></div>
+<div class="app"><header class="top"><div><div class="eyebrow">PERSONAL COFFEE COLLECTION</div><div class="brand">Coffee Archive<span class="dot">.</span></div></div><button class="iconbtn" onclick="openSettings()" aria-label="设置"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></header><main class="main" id="main"></main></div><nav class="bottom"><div class="navinner" id="nav"></div></nav><div id="modal"></div><div id="toastarea"></div>
 <script>
 "use strict";
 const KEY="coffee.archive.v1";const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();const today=()=>new Date().toLocaleDateString("en-CA");
@@ -66,58 +253,68 @@ function restInfo(l,ref=today()){const age=daysSince(l?.roastDate,ref),raw=l?.re
 function restText(l){const r=restInfo(l);return (r.age==null?"豆龄未知":"烘焙后 "+r.age+" 天")+" · "+esc(r.label)}
 function restFields(l={}){return '<div class="formrow">'+field("建议养豆天数（可留空）","lrest",l.restDays??"","number","例如14或20")+field("烘焙商养豆说明","lrestnote",l.restNote||"","text","例如建议养豆20天")+'</div><p class="hint">按烘焙日期计算；空白代表未知，不会自动猜测。</p>'}
 function getRestDays(){const v=val("lrest");if(v==="")return "";const n=Number(v);if(!Number.isInteger(n)||n<0||n>365){toast("养豆天数需为0至365的整数，或留空");return null}return n}
-function beanRestBadge(b){const ls=db.lots.filter(l=>l.beanId===b.id&&remaining(l.id)>0);if(!ls.length)return "";const rs=ls.map(l=>restInfo(l));const ready=rs.find(r=>r.remaining!=null&&r.remaining<=0),pending=rs.filter(r=>r.remaining>0).sort((a,b)=>a.remaining-b.remaining)[0];return '<div class="mini" style="margin-top:5px;color:#536b54">'+(ready?"✓ 有批次达到建议养豆期":pending?"◷ 还需 "+pending.remaining+" 天":"养豆建议未设置")+'</div>'}
+function beanRestBadge(b){const ls=db.lots.filter(l=>l.beanId===b.id&&remaining(l.id)>0);if(!ls.length)return "";const rs=ls.map(l=>restInfo(l));const ready=rs.find(r=>r.remaining!=null&&r.remaining<=0),pending=rs.filter(r=>r.remaining>0).sort((a,b)=>a.remaining-b.remaining)[0];return '<div class="badge '+(ready?"ready":pending?"wait":"none")+'">'+(ready?"✓ 有批次达到建议养豆期":pending?"◷ 还需 "+pending.remaining+" 天":"养豆建议未设置")+'</div>'}
 function orderedBeans(items){return [...items].sort((a,b)=>{const score=x=>{const ls=db.lots.filter(l=>l.beanId===x.id&&remaining(l.id)>0);return ls.some(l=>restInfo(l).remaining!=null&&restInfo(l).remaining<=0)?0:ls.some(l=>restInfo(l).remaining>0)?1:ls.length?2:3};return score(a)-score(b)})}
 let pendingAiLot={},pendingImages=[];
 
+const IC={home:'<path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/>',bean:'<ellipse cx="12" cy="12" rx="6.3" ry="9" transform="rotate(35 12 12)"/><path d="M15.6 5.6c-4.6 3.4-2.6 9.4-7.2 12.8"/>',cup:'<path d="M4 9.5h12.5V14a5.5 5.5 0 0 1-5.5 5.5H9.5A5.5 5.5 0 0 1 4 14z"/><path d="M16.5 11H18a2.5 2.5 0 0 1 0 5h-1.6"/><path d="M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/>',book:'<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5"/><path d="M9 7.5h6"/>',plus:'<path d="M12 5v14M5 12h14"/>',timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.4M9.5 2.5h5"/>',note:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h5"/>',stack:'<path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>'};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||"")+'</svg>'}
+const TONES=["coral","mustard","teal","lav","peach"];
+function tone(id){let h=0;for(const c of String(id||""))h=(h*31+c.charCodeAt(0))>>>0;return TONES[h%TONES.length]}
+function toneVars(id){const t=tone(id);return '--t:var(--'+t+');--ts:var(--'+t+'-s)'}
+const initial=s=>[...String(s||"").trim()][0]||"C";
+function emptyBox(t,txt,icon){return '<div class="empty"><span class="ei">'+ic(icon||"bean")+'</span><b>'+t+'</b>'+txt+'</div>'}
+function statusChip(s){const m={"未开封":"s-new","饮用中":"s-open","冷冻":"s-frozen","已喝完":"s-done"};return '<span class="chip '+(m[s]||"")+'">'+esc(s)+'</span>'}
+function brewRow(b){const x=bean(lot(b.lotId)?.beanId);return '<button type="button" class="row" style="'+toneVars(x?.id||b.lotId)+'" onclick="viewBrew(\''+b.id+'\')"><span class="ri">'+ic("cup")+'</span><span class="rt"><strong>'+esc(x?.name||"已删除的咖啡豆")+'</strong><small>'+dt(b.date)+' · '+fmt(b.dose)+'g / '+fmt(b.water)+'g · '+esc(b.method||"手冲")+'</small></span><span class="chev" aria-hidden="true">›</span></button>'}
+const HERO_DECO='<svg class="hero-deco" viewBox="0 0 200 200" aria-hidden="true"><circle cx="122" cy="80" r="66" fill="#F4B63F"/><circle cx="44" cy="160" r="20" fill="#EF7F78"/><circle cx="182" cy="168" r="10" fill="#FFF6E6" opacity=".5"/><g transform="rotate(-32 122 80)"><ellipse cx="122" cy="80" rx="27" ry="38" fill="#2B231F"/><path d="M122 44c-14 20 14 52 0 72" stroke="#F4B63F" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>';
 function toast(s){$("#toastarea").innerHTML='<div class="toast">'+esc(s)+'</div>';setTimeout(()=>$("#toastarea").innerHTML="",2300)}
 function go(p){page=p;search="";filter="all";render();scrollTo(0,0)}
-function nav(){const items=[["home","⌂","首页"],["beans","◈","咖啡豆"],["brew","◉","冲煮"],["library","▤","资料库"]];$("#nav").innerHTML=items.map(x=>'<button class="navitem '+(page===x[0]?"active":"")+'" onclick="go(\''+x[0]+'\')"><i>'+x[1]+'</i>'+x[2]+'</button>').join("")}
+function nav(){const items=[["home","home","首页"],["beans","bean","咖啡豆"],["brew","cup","冲煮"],["library","book","资料库"]];$("#nav").innerHTML=items.map(x=>'<button class="navitem '+(page===x[0]?"active":"")+'" onclick="go(\''+x[0]+'\')" aria-label="'+x[2]+'"'+(page===x[0]?' aria-current="page"':'')+'>'+ic(x[1])+'<span>'+x[2]+'</span></button>').join("")}
 function pill(s){return s?'<span class="chip">'+esc(s)+'</span>':""}
-function beanTile(b){const lots=db.lots.filter(l=>l.beanId===b.id),stock=lots.reduce((s,l)=>s+Math.max(0,remaining(l.id)),0),original=lots.reduce((s,l)=>s+Number(l.weight||0),0);return '<article class="card bean" onclick="viewBean(\''+b.id+'\')" style="cursor:pointer">'+(b.photo?'<img class="beanpic" src="'+b.photo+'" alt="咖啡包装">':'<div class="beanpic placeholder">C</div>')+'<div style="flex:1;min-width:0"><div class="eyebrow">'+esc(b.country||"COFFEE")+" / "+esc(b.region||"ORIGIN")+'</div><h3>'+esc(b.name)+'</h3><div class="mini muted">'+esc(b.roaster||"未填写烘焙商")+'</div><div>'+pill(b.process)+pill(b.roast)+'</div>'+beanRestBadge(b)+'<div class="mini" style="margin-top:7px">库存 '+fmt(stock)+' g · '+lots.length+' 个批次</div><div class="meter"><span style="width:'+Math.min(100,Math.max(0,original?stock/original*100:0))+'%"></span></div></div></article>'}
+function beanTile(b){const lots=db.lots.filter(l=>l.beanId===b.id),stock=lots.reduce((s,l)=>s+Math.max(0,remaining(l.id)),0),original=lots.reduce((s,l)=>s+Number(l.weight||0),0);return '<article class="card bean" style="'+toneVars(b.id)+'" onclick="viewBean(\''+b.id+'\')" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')viewBean(\''+b.id+'\')">'+(b.photo?'<img class="beanpic" src="'+b.photo+'" alt="咖啡包装" loading="lazy">':'<div class="beanpic placeholder" aria-hidden="true">'+esc(initial(b.name))+'</div>')+'<div class="beanbody"><div class="eyebrow">'+esc(b.country||"COFFEE")+" · "+esc(b.region||"ORIGIN")+'</div><h3>'+esc(b.name)+'</h3><div class="mini muted">'+esc(b.roaster||"未填写烘焙商")+'</div><div>'+pill(b.process)+pill(b.roast)+'</div>'+beanRestBadge(b)+'<div class="stockline"><span><b>'+fmt(stock)+'</b> g 库存</span><span>'+lots.length+' 个批次</span></div><div class="meter"><span style="width:'+Math.min(100,Math.max(0,original?stock/original*100:0))+'%"></span></div></div></article>'}
 function head(t,n){return '<div class="sectionhead"><h2>'+t+'</h2>'+(n||"")+'</div>'}
-function home(){const active=db.beans.filter(b=>db.lots.some(l=>l.beanId===b.id&&remaining(l.id)>0));const recent=[...db.brews].sort((a,b)=>b.created.localeCompare(a.created)).slice(0,3);return '<section class="hero"><div class="eyebrow">'+new Intl.DateTimeFormat("en",{month:"long",day:"numeric",year:"numeric"}).format(new Date())+'</div><h1>Your Coffee Journal.</h1><div class="muted mini">每一包咖啡豆，都有值得留下的故事。</div></section><div id="syncOverview">'+syncSummary()+'</div><div class="stats"><div class="stat"><b>'+stocked().length+'</b><small>在库批次</small></div><div class="stat"><b>'+db.beans.length+'</b><small>收藏咖啡豆</small></div><div class="stat"><b>'+db.brews.length+'</b><small>冲煮记录</small></div></div><div class="actions"><button class="action" onclick="addBean()"><span class="round">＋</span><strong>添加咖啡豆</strong><small>拍照或手动建档</small></button><button class="action" onclick="startBrew()"><span class="round">◉</span><strong>开始冲煮</strong><small>配方、计时与记录</small></button></div>'+head("Currently Brewing",'<button onclick="go(\'beans\')">查看全部 ↗</button>')+(active.length?'<div class="cardlist">'+orderedBeans(active).slice(0,4).map(beanTile).join("")+'</div>':'<div class="empty"><b>你的咖啡收藏，从这里开始。</b>添加第一包咖啡豆，记录你的日常冲煮。</div>')+head("Recent Brews",'<button onclick="go(\'brew\')">全部日志 ↗</button>')+(recent.length?recent.map(b=>'<div class="listline"><div><strong>'+esc(bean(lot(b.lotId)?.beanId)?.name||"已删除的咖啡豆")+'</strong><div class="mini muted">'+dt(b.date)+' · '+fmt(b.dose)+'g / '+fmt(b.water)+'g · '+esc(b.method||"手冲")+'</div></div><button class="link" onclick="viewBrew(\''+b.id+'\')">查看</button></div>').join(""):'<p class="muted mini">还没有冲煮记录。</p>')}
-function beans(){let list=db.beans.filter(b=>(b.name+" "+b.country+" "+b.region+" "+b.roaster+" "+b.flavors+" "+b.process).toLowerCase().includes(search.toLowerCase()));if(filter==="stock")list=list.filter(b=>db.lots.some(l=>l.beanId===b.id&&remaining(l.id)>0));return head("Bean Collection",'<button onclick="addBean()">＋ 添加</button>')+'<input class="field search" placeholder="搜索名称、烘焙商、国家、风味…" value="'+esc(search)+'" oninput="search=this.value;updateBeanList()"><div class="tabs"><button class="'+(filter==="all"?"selected":"")+'" onclick="filter=\'all\';render()">所有豆子</button><button class="'+(filter==="stock"?"selected":"")+'" onclick="filter=\'stock\';render()">当前库存</button></div><div id="beanlist">'+(list.length?'<div class="cardlist">'+orderedBeans(list).map(beanTile).join("")+'</div>':'<div class="empty"><b>暂时没有匹配的咖啡豆</b>试试添加第一包吧。</div>')+'</div>'}
-function updateBeanList(){const list=db.beans.filter(b=>(b.name+" "+b.country+" "+b.region+" "+b.roaster+" "+b.flavors+" "+b.process).toLowerCase().includes(search.toLowerCase())&&(filter!=="stock"||db.lots.some(l=>l.beanId===b.id&&remaining(l.id)>0)));$("#beanlist").innerHTML=list.length?'<div class="cardlist">'+orderedBeans(list).map(beanTile).join("")+'</div>':'<div class="empty">没有匹配结果</div>'}
-function brewPage(){return head("Brew Journal",'<button onclick="startBrew()">＋ 开始冲煮</button>')+'<div class="actions"><button class="action" onclick="startBrew()"><span class="round">◷</span><strong>冲煮并计时</strong><small>记录实际参数</small></button><button class="action" onclick="editRecipe()"><span class="round">▤</span><strong>新建配方</strong><small>保存常用冲煮方案</small></button></div>'+head("My Recipes")+(db.recipes.filter(r=>!r.external).length?db.recipes.filter(r=>!r.external).map(recipeLine).join(""):'<p class="mini muted">暂时没有我的配方。</p>')+head("Brew History")+(db.brews.length?[...db.brews].reverse().map(b=>'<div class="listline"><div><strong>'+esc(bean(lot(b.lotId)?.beanId)?.name||"已删除的咖啡豆")+'</strong><div class="mini muted">'+dt(b.date)+' · '+fmt(b.dose)+'g / '+fmt(b.water)+'g · '+esc(b.method)+'</div></div><button class="link" onclick="viewBrew(\''+b.id+'\')">详情</button></div>').join(""):'<p class="mini muted">完成第一杯后，冲煮历史就会出现在这里。</p>')}
-function recipeLine(r){return '<div class="listline"><div><strong>'+esc(r.title)+'</strong><div class="mini muted">'+esc(r.method||"手冲")+' · '+fmt(r.dose)+'g / '+fmt(r.water)+'g · '+esc(r.source||"个人配方")+'</div></div><button class="link" onclick="viewRecipe(\''+r.id+'\')">查看</button></div>'}
-function library(){return head("Recipe Library",'<button onclick="editRecipe(null,true)">＋ 收藏配方</button>')+'<p class="muted mini">收集烘焙商、咖啡师与朋友分享的冲煮建议；保留原始链接。</p>'+ (db.recipes.filter(r=>r.external).length?db.recipes.filter(r=>r.external).map(recipeLine).join(""):'<div class="empty"><b>建立你的冲煮灵感库</b>可以手动整理截图和外部链接中的配方。</div>')}
+function home(){const active=db.beans.filter(b=>db.lots.some(l=>l.beanId===b.id&&remaining(l.id)>0));const recent=[...db.brews].sort((a,b)=>b.created.localeCompare(a.created)).slice(0,3);return '<section class="hero">'+HERO_DECO+'<div class="eyebrow">'+new Intl.DateTimeFormat("en",{month:"long",day:"numeric",year:"numeric"}).format(new Date())+'</div><h1>Your Coffee Journal.</h1><div class="sub">每一包咖啡豆，都有值得留下的故事。</div></section><div id="syncOverview">'+syncSummary()+'</div><div class="stats"><div class="stat"><span class="si">'+ic("stack")+'</span><b>'+stocked().length+'</b><small>在库批次</small></div><div class="stat"><span class="si">'+ic("bean")+'</span><b>'+db.beans.length+'</b><small>收藏咖啡豆</small></div><div class="stat"><span class="si">'+ic("cup")+'</span><b>'+db.brews.length+'</b><small>冲煮记录</small></div></div><div class="actions"><button class="action" onclick="addBean()"><span class="round">'+ic("plus")+'</span><span><strong>添加咖啡豆</strong><small>拍照或手动建档</small></span></button><button class="action t2" onclick="startBrew()"><span class="round">'+ic("timer")+'</span><span><strong>开始冲煮</strong><small>配方、计时与记录</small></span></button></div>'+head("Currently Brewing",'<button onclick="go(\'beans\')">查看全部 ›</button>')+(active.length?'<div class="cardlist">'+orderedBeans(active).slice(0,4).map(beanTile).join("")+'</div>':emptyBox("你的咖啡收藏，从这里开始。","添加第一包咖啡豆，记录你的日常冲煮。","bean"))+head("Recent Brews",'<button onclick="go(\'brew\')">全部日志 ›</button>')+(recent.length?recent.map(brewRow).join(""):'<p class="muted mini">还没有冲煮记录。</p>')}
+function beans(){let list=db.beans.filter(b=>(b.name+" "+b.country+" "+b.region+" "+b.roaster+" "+b.flavors+" "+b.process).toLowerCase().includes(search.toLowerCase()));if(filter==="stock")list=list.filter(b=>db.lots.some(l=>l.beanId===b.id&&remaining(l.id)>0));return head("Bean Collection",'<button onclick="addBean()">＋ 添加</button>')+'<div class="searchbox">'+ic("search")+'<input class="field search" type="search" placeholder="搜索名称、烘焙商、国家、风味…" value="'+esc(search)+'" oninput="search=this.value;updateBeanList()" aria-label="搜索咖啡豆"></div><div class="tabs"><button class="'+(filter==="all"?"selected":"")+'" onclick="filter=\'all\';render()">所有豆子</button><button class="'+(filter==="stock"?"selected":"")+'" onclick="filter=\'stock\';render()">当前库存</button></div><div id="beanlist">'+(list.length?'<div class="cardlist">'+orderedBeans(list).map(beanTile).join("")+'</div>':emptyBox("暂时没有匹配的咖啡豆","试试添加第一包吧。","search"))+'</div>'}
+function updateBeanList(){const list=db.beans.filter(b=>(b.name+" "+b.country+" "+b.region+" "+b.roaster+" "+b.flavors+" "+b.process).toLowerCase().includes(search.toLowerCase())&&(filter!=="stock"||db.lots.some(l=>l.beanId===b.id&&remaining(l.id)>0)));$("#beanlist").innerHTML=list.length?'<div class="cardlist">'+orderedBeans(list).map(beanTile).join("")+'</div>':emptyBox("没有匹配结果","换个关键词试试。","search")}
+function brewPage(){return head("Brew Journal",'<button onclick="startBrew()">＋ 开始冲煮</button>')+'<div class="actions"><button class="action t3" onclick="startBrew()"><span class="round">'+ic("timer")+'</span><span><strong>冲煮并计时</strong><small>记录实际参数</small></span></button><button class="action t4" onclick="editRecipe()"><span class="round">'+ic("note")+'</span><span><strong>新建配方</strong><small>保存常用冲煮方案</small></span></button></div>'+head("My Recipes")+(db.recipes.filter(r=>!r.external).length?db.recipes.filter(r=>!r.external).map(recipeLine).join(""):'<p class="mini muted">暂时没有我的配方。</p>')+head("Brew History")+(db.brews.length?[...db.brews].reverse().map(brewRow).join(""):'<p class="mini muted">完成第一杯后，冲煮历史就会出现在这里。</p>')}
+function recipeLine(r){return '<button type="button" class="row" style="'+toneVars(r.id)+'" onclick="viewRecipe(\''+r.id+'\')"><span class="ri">'+ic("note")+'</span><span class="rt"><strong>'+esc(r.title)+'</strong><small>'+esc(r.method||"手冲")+' · '+fmt(r.dose)+'g / '+fmt(r.water)+'g · '+esc(r.source||"个人配方")+'</small></span><span class="chev" aria-hidden="true">›</span></button>'}
+function library(){return head("Recipe Library",'<button onclick="editRecipe(null,true)">＋ 收藏配方</button>')+'<p class="muted mini">收集烘焙商、咖啡师与朋友分享的冲煮建议；保留原始链接。</p>'+ (db.recipes.filter(r=>r.external).length?db.recipes.filter(r=>r.external).map(recipeLine).join(""):emptyBox("建立你的冲煮灵感库","可以手动整理截图和外部链接中的配方。","book"))}
 function render(){nav();$("#main").innerHTML=({home,beans,brew:brewPage,library})[page]();updateSyncUI()}
-function modal(title,body){$("#modal").innerHTML='<div class="sheet"><div class="sheethead"><div><div class="eyebrow">COFFEE ARCHIVE</div><h2>'+esc(title)+'</h2></div><button onclick="closeModal()" aria-label="关闭">×</button></div>'+body+'</div>';$(".sheet").scrollTop=0}
+function modal(title,body){$("#modal").innerHTML='<div class="sheet"><div class="sheethead"><div><div class="eyebrow">COFFEE ARCHIVE</div><h2>'+esc(title)+'</h2></div><button onclick="closeModal()" aria-label="关闭">'+ic("close")+'</button></div>'+body+'</div>';$(".sheet").scrollTop=0}
 function closeModal(){stopTimer();$("#modal").innerHTML="";render()}
 function val(id){return document.getElementById(id)?.value?.trim()||""}
 function field(label,id,value="",type="text",placeholder=""){return '<div class="fg"><label for="'+id+'">'+label+'</label><input id="'+id+'" class="field" type="'+type+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'"></div>'}
 function area(label,id,value=""){return '<div class="fg"><label for="'+id+'">'+label+'</label><textarea id="'+id+'" class="field" rows="3">'+esc(value)+'</textarea></div>'}
 function selectField(label,id,options,value){return '<div class="fg"><label for="'+id+'">'+label+'</label><select id="'+id+'" class="field">'+options.map(x=>'<option value="'+esc(x)+'" '+(x===value?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select></div>'}
 let pendingPhoto="";
-function photoSection(){return '<div class="card"><div class="eyebrow">AI COFFEE RECOGNITION</div><p class="mini">支持最多4张包装照片，或直接粘贴文字介绍，两者可一起分析。</p><input id="photo" class="field" type="file" accept="image/*" multiple onchange="previewPhoto(this)"><div id="photoCount" class="hint">可上传正面、背面及标签细节</div><img id="photoPreview" class="photo '+(!pendingPhoto?"hidden":"")+'" src="'+pendingPhoto+'" alt="包装预览">'+area("包装文字 / 烘焙商介绍（可粘贴）","aiText","")+'<button type="button" class="btn secondary full" id="recognizeBtn" onclick="recognizeCoffee()" style="margin-top:12px">✦ Claude AI 理解内容并填表</button><p id="aiStatus" class="hint" role="status" aria-live="polite">只提取有依据的信息；结果需人工核对。</p><div id="aiEvidence" class="hint"></div></div>'}
+function photoSection(){return '<div class="card ai-card"><div class="eyebrow">AI COFFEE RECOGNITION</div><p class="mini">支持最多4张包装照片，或直接粘贴文字介绍，两者可一起分析。</p><input id="photo" class="field" type="file" accept="image/*" multiple onchange="previewPhoto(this)"><div id="photoCount" class="hint">可上传正面、背面及标签细节</div><img id="photoPreview" class="photo '+(!pendingPhoto?"hidden":"")+'" src="'+pendingPhoto+'" alt="包装预览">'+area("包装文字 / 烘焙商介绍（可粘贴）","aiText","")+'<button type="button" class="btn secondary full" id="recognizeBtn" onclick="recognizeCoffee()" style="margin-top:12px">✦ Claude AI 理解内容并填表</button><p id="aiStatus" class="hint" role="status" aria-live="polite">只提取有依据的信息；结果需人工核对。</p><div id="aiEvidence" class="hint"></div></div>'}
 async function previewPhoto(el){const files=[...(el.files||[])].slice(0,4);if(!files.length)return;try{const pics=[];for(const file of files){if(file.size>12e6)throw Error("单张图片须小于12MB");const data=await new Promise((resolve,reject)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{try{const c=document.createElement("canvas"),scale=Math.min(1,1200/img.width,1200/img.height);c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(u)}};img.onerror=()=>{URL.revokeObjectURL(u);reject(Error("图片无法读取"))};img.src=u});pics.push(data)}pendingImages=pics;pendingPhoto=pics[0];$("#photoPreview").src=pendingPhoto;$("#photoPreview").classList.remove("hidden");$("#photoCount").textContent="已上传 "+pics.length+" 张；第一张保存为封面"}catch(e){toast(e.message)}}
 
 function addBean(id){const b=bean(id)||{};pendingPhoto=b.photo||"";pendingImages=[];pendingAiLot={};modal(id?"编辑咖啡豆":"添加咖啡豆",'<div class="notice">支持拍照、多图识别及粘贴烘焙商文字介绍；请核对识别结果。</div>'+photoSection()+field("咖啡豆名称 *","bn",b.name)+field("烘焙商","br",b.roaster)+ '<div class="formrow">'+field("国家 / Country","bc",b.country)+field("产区 / Region","bg",b.region)+'</div>'+field("庄园 / 处理站","bf",b.farm)+field("豆种 / Variety","bv",b.variety)+field("海拔 (m)","ba",b.altitude,"text")+ '<div class="formrow">'+selectField("处理法","bp",["未知","水洗","日晒","蜜处理","厌氧","其他"],b.process||"未知")+selectField("烘焙度","bo",["未知","浅烘","中浅烘","中烘","中深烘","深烘"],b.roast||"未知")+'</div>'+field("风味标签 (逗号分隔)","bt",b.flavors)+area("备注","bnote",b.note)+ '<button class="btn full" onclick="saveBean(\''+(id||"")+'\')">'+(id?"保存修改":"下一步：购买批次")+'</button>')}
 function saveBean(id){if(!val("bn")){toast("请填写咖啡豆名称");return}const payload={name:val("bn"),roaster:val("br"),country:val("bc"),region:val("bg"),farm:val("bf"),variety:val("bv"),altitude:val("ba"),process:val("bp"),roast:val("bo"),flavors:val("bt"),note:val("bnote"),photo:pendingPhoto};if(id){Object.assign(bean(id),payload);save();closeModal();viewBean(id)}else{const b={id:uid(),...payload,created:today()};db.beans.push(b);save();addLot(b.id,true)}}
 function addLot(beanId,initial=false){modal(initial?"购买批次":"新增库存批次",'<div class="notice">'+esc(bean(beanId)?.name||"")+' · 同款豆子不同烘焙日期分别管理</div>'+field("本批次重量 (g) *","lw","200","number")+field("烘焙日期（未知可留空）","ld",initial&&pendingAiLot.roastDate?pendingAiLot.roastDate:"","date")+field("购买日期","lp",today(),"date")+restFields(initial?pendingAiLot:{})+field("购买价格 (可选)","lprice","","number")+selectField("币种","lcurrency",["SGD","CNY","HKD","USD","EUR","JPY"],"SGD")+selectField("状态","ls",["未开封","饮用中","冷冻","已喝完"],"未开封")+field("开封日期 (可选)","lo","","date")+area("存放位置与备注","ln")+ '<button class="btn full" onclick="saveLot(\''+beanId+'\')">保存咖啡豆与库存</button>')}
 function saveLot(beanId){const restDays=getRestDays();if(restDays===null)return;const w=Number(val("lw"));if(!Number.isFinite(w)||w<=0){toast("重量必须大于 0");return}db.lots.push({id:uid(),beanId,weight:w,roastDate:val("ld"),purchaseDate:val("lp"),restDays,restNote:val("lrestnote"),price:val("lprice"),currency:val("lcurrency"),status:val("ls"),openDate:val("lo"),note:val("ln")});save();closeModal();viewBean(beanId);toast("咖啡豆已保存")}
-function viewBean(id){const b=bean(id);if(!b)return;const lots=db.lots.filter(l=>l.beanId===id);modal(b.name,(b.photo?'<img class="photo" src="'+b.photo+'" alt="咖啡包装">':'')+'<div class="eyebrow">'+esc(b.country||"ORIGIN")+' / '+esc(b.region||"REGION")+'</div><h2 style="font:normal 28px Georgia,serif;margin:9px 0">'+esc(b.name)+'</h2><p class="mini muted">'+esc(b.roaster||"未填写烘焙商")+'</p><div class="wrap">'+[b.process,b.roast,b.variety,...(b.flavors||"").split(/[,，]/)].map(pill).join("")+'</div><div class="card mini"><strong>咖啡档案</strong><div class="listline">庄园 / 处理站 <span>'+esc(b.farm||"—")+'</span></div><div class="listline">海拔 <span>'+esc(b.altitude||"—")+'</span></div><p class="break">'+esc(b.note||"")+'</p></div><div class="toolbar"><button class="btn secondary" onclick="addBean(\''+id+'\')">编辑资料</button><button class="btn" onclick="addLot(\''+id+'\')">＋ 入库批次</button><button class="btn ghost" onclick="startBrew(\''+id+'\')">开始冲煮</button></div>'+head("购买批次")+(lots.length?lots.map(l=>'<div class="card"><div style="display:flex;justify-content:space-between"><strong>'+dt(l.roastDate)+' 烘焙</strong><span class="chip">'+esc(l.status)+'</span></div><div class="mini" style="margin-top:8px;color:#536b54">'+restText(l)+'</div><div class="mini muted">'+fmt(remaining(l.id))+' / '+fmt(l.weight)+' g · '+esc(l.note||"")+'</div><div class="meter"><span style="width:'+Math.max(0,Math.min(100,remaining(l.id)/l.weight*100))+'%"></span></div><div class="toolbar"><button class="btn secondary" onclick="adjustLot(\''+l.id+'\')">校准库存</button><button class="btn ghost" onclick="editLot(\''+l.id+'\')">批次资料</button></div></div>').join(""):'<p class="muted mini">尚未添加库存批次。</p>')+head("冲煮记录")+(db.brews.filter(x=>lots.some(l=>l.id===x.lotId)).slice(-5).reverse().map(x=>'<div class="listline"><span>'+dt(x.date)+' · '+fmt(x.dose)+'g / '+fmt(x.water)+'g</span><button class="link" onclick="viewBrew(\''+x.id+'\')">查看</button></div>').join("")||'<p class="muted mini">还没有冲煮记录。</p>')+'<hr style="border:0;border-top:1px solid #ddd5c9;margin-top:22px"><button class="link danger" onclick="deleteBean(\''+id+'\')">删除咖啡豆及相关记录</button>')}
+function viewBean(id){const b=bean(id);if(!b)return;const lots=db.lots.filter(l=>l.beanId===id);modal(b.name,'<div style="'+toneVars(b.id)+'">'+(b.photo?'<div class="bean-cover"><img class="photo" src="'+b.photo+'" alt="咖啡包装"></div>':'<div class="bean-cover placeholder" aria-hidden="true">'+esc(initial(b.name))+'</div>')+'<div class="eyebrow">'+esc(b.country||"ORIGIN")+' · '+esc(b.region||"REGION")+'</div><h2 class="detail-title">'+esc(b.name)+'</h2><p class="mini muted" style="margin:0 0 4px">'+esc(b.roaster||"未填写烘焙商")+'</p><div class="wrap">'+[b.process,b.roast,b.variety,...(b.flavors||"").split(/[,，]/)].map(pill).join("")+'</div></div><div class="kv"><div class="c2"><small>庄园 / 处理站</small><b>'+esc(b.farm||"—")+'</b></div><div class="c3"><small>海拔</small><b>'+esc(b.altitude||"—")+'</b></div>'+(b.note?'<div class="wide"><small>咖啡档案备注</small><p class="break" style="margin:6px 0 0">'+esc(b.note)+'</p></div>':'')+'</div><div class="toolbar"><button class="btn secondary" onclick="addBean(\''+id+'\')">编辑资料</button><button class="btn" onclick="addLot(\''+id+'\')">＋ 入库批次</button><button class="btn ghost" onclick="startBrew(\''+id+'\')">开始冲煮</button></div>'+head("购买批次")+(lots.length?lots.map(l=>'<div class="card lotcard" style="'+toneVars(b.id)+'"><div class="lothead"><strong>'+dt(l.roastDate)+' 烘焙</strong>'+statusChip(l.status)+'</div><div class="mini" style="margin-top:6px;color:var(--teal);font-weight:650">'+restText(l)+'</div><div class="lotnum"><b>'+fmt(remaining(l.id))+'</b><span class="mini muted">/ '+fmt(l.weight)+' g'+(l.note?' · '+esc(l.note):'')+'</span></div><div class="meter"><span style="width:'+Math.max(0,Math.min(100,remaining(l.id)/l.weight*100))+'%"></span></div><div class="toolbar"><button class="btn secondary" onclick="adjustLot(\''+l.id+'\')">校准库存</button><button class="btn ghost" onclick="editLot(\''+l.id+'\')">批次资料</button></div></div>').join(""):'<p class="muted mini">尚未添加库存批次。</p>')+head("冲煮记录")+(db.brews.filter(x=>lots.some(l=>l.id===x.lotId)).slice(-5).reverse().map(brewRow).join("")||'<p class="muted mini">还没有冲煮记录。</p>')+'<hr style="border:0;border-top:1px dashed var(--line);margin-top:22px"><button class="link danger" onclick="deleteBean(\''+id+'\')">删除咖啡豆及相关记录</button>')}
 function editLot(id){const l=lot(id);if(!l)return;modal("批次资料",field("原始重量 (g)","lw",l.weight,"number")+field("烘焙日期","ld",l.roastDate,"date")+field("购买日期","lp",l.purchaseDate,"date")+restFields(l)+field("价格","lprice",l.price,"number")+selectField("币种","lcurrency",["SGD","CNY","HKD","USD","EUR","JPY"],l.currency)+selectField("状态","ls",["未开封","饮用中","冷冻","已喝完"],l.status)+field("开封日期","lo",l.openDate,"date")+area("备注","ln",l.note)+'<button class="btn full" onclick="applyLot(\''+id+'\')">保存批次</button>')}
 function applyLot(id){const restDays=getRestDays();if(restDays===null)return;const l=lot(id),w=Number(val("lw"));if(!(w>0)){toast("请输入有效重量");return}Object.assign(l,{weight:w,roastDate:val("ld"),purchaseDate:val("lp"),restDays,restNote:val("lrestnote"),price:val("lprice"),currency:val("lcurrency"),status:val("ls"),openDate:val("lo"),note:val("ln")});save();viewBean(l.beanId)}
 function adjustLot(id){const l=lot(id);modal("库存校准",'<div class="notice">当前计算剩余 '+fmt(remaining(id))+' g。修改后将保留一条库存变动历史。</div>'+field("实际剩余重量 (g) *","actual",remaining(id),"number")+field("原因","reason","","text","漏记冲煮、称重校准等")+'<button class="btn full" onclick="applyAdjust(\''+id+'\')">保存校准</button>')}
 function applyAdjust(id){const n=Number(val("actual"));if(!Number.isFinite(n)||n<0){toast("请输入有效重量");return}db.adjustments.push({id:uid(),lotId:id,delta:Math.round((n-remaining(id))*10)/10,reason:val("reason"),date:today()});save();viewBean(lot(id).beanId)}
 function deleteBean(id){if(!confirm("删除后该豆子、库存及对应冲煮日志也会删除。建议先备份。确认删除？"))return;const lotIds=db.lots.filter(l=>l.beanId===id).map(l=>l.id);db.beans=db.beans.filter(b=>b.id!==id);db.lots=db.lots.filter(l=>l.beanId!==id);db.brews=db.brews.filter(b=>!lotIds.includes(b.lotId));db.adjustments=db.adjustments.filter(a=>!lotIds.includes(a.lotId));save();closeModal();go("beans")}
 let brewEdit="",brewTimerStatus=false;
-function startBrew(beanId="",brewId=""){if(!stocked().length){toast("请先添加有库存的咖啡豆");return}const old=db.brews.find(b=>b.id===brewId),lots=stocked().filter(l=>!beanId||l.beanId===beanId);if(old&&!lots.some(l=>l.id===old.lotId))lots.push(lot(old.lotId));const prior=old||[...db.brews].reverse().find(b=>lots.some(l=>l.id===b.lotId))||{};brewEdit=brewId;timerElapsed=0;const opts=lots.map(l=>'<option value="'+l.id+'" '+(l.id===(old?.lotId||prior.lotId)?"selected":"")+'>'+esc(bean(l.beanId)?.name||"咖啡豆")+' · '+dt(l.roastDate)+' ('+fmt(remaining(l.id))+'g)</option>').join("");modal(brewId?"编辑冲煮记录":"开始冲煮",'<div class="eyebrow">BREW SESSION</div>'+ '<div class="fg"><label>使用咖啡豆批次</label><select class="field" id="blot" onchange="updateBrewStock()">'+opts+'</select></div><div id="bstock" class="hint"></div><div class="toolbar"><button class="btn secondary" onclick="applyRecipeSelect()">调用收藏配方</button><select id="recipePick" class="field" style="flex:1 1 190px;min-width:0;max-width:100%"><option value="">选择配方</option>'+db.recipes.map(r=>'<option value="'+r.id+'">'+esc(r.title)+'</option>').join("")+'</select></div><div class="formrow">'+field("咖啡粉 (g) *","bdose",prior.dose||15,"number")+field("注水量 (g) *","bwater",prior.water||240,"number")+'</div><div class="formrow">'+field("水温 °C","btemp",prior.temp||92,"number")+field("总时长 (秒)","bduration",prior.duration||"","number")+'</div><div class="formrow">'+selectField("冲煮方式","bmethod",["V60","Origami","Kalita","聪明杯","爱乐压","法压","冷萃","意式","其他"],prior.method||"V60")+field("研磨设置","bgrind",prior.grind||"")+'</div>'+field("冲煮日期","bdate",prior.date||today(),"date")+'<div class="card"><div class="eyebrow">BREW TIMER · 冲煮计时</div><div id="timer" class="timer">00:00</div><div class="toolbar" style="justify-content:center"><button class="btn secondary" onclick="toggleTimer()" id="timerBtn">开始计时</button><button class="btn ghost" onclick="resetTimer()">重置</button><button class="btn ghost" onclick="useTimer()">填入时间</button></div><p class="hint">切到其他应用时，计时基于实际时间差计算；页面关闭后计时不会继续保存。</p></div>'+field("实际喝到的风味（与包装标签分开）","bActualFlavors",prior.actualFlavors||"","text","例如柑橘、花香、红茶")+selectField("这杯的评价","brating",["未评价","非常喜欢","不错","需要调整"],prior.rating||"未评价")+area("感官记录与下次调整","bnotes",prior.notes||"")+'<button class="btn full" onclick="saveBrew()">保存完成的冲煮 · 扣减库存</button><p class="hint">配方模板本身不会扣减库存；只有完成的冲煮日志才会扣减。</p>');updateBrewStock()}
+function startBrew(beanId="",brewId=""){if(!stocked().length){toast("请先添加有库存的咖啡豆");return}const old=db.brews.find(b=>b.id===brewId),lots=stocked().filter(l=>!beanId||l.beanId===beanId);if(old&&!lots.some(l=>l.id===old.lotId))lots.push(lot(old.lotId));const prior=old||[...db.brews].reverse().find(b=>lots.some(l=>l.id===b.lotId))||{};brewEdit=brewId;timerElapsed=0;const opts=lots.map(l=>'<option value="'+l.id+'" '+(l.id===(old?.lotId||prior.lotId)?"selected":"")+'>'+esc(bean(l.beanId)?.name||"咖啡豆")+' · '+dt(l.roastDate)+' ('+fmt(remaining(l.id))+'g)</option>').join("");modal(brewId?"编辑冲煮记录":"开始冲煮",'<div class="eyebrow">BREW SESSION</div>'+ '<div class="fg"><label>使用咖啡豆批次</label><select class="field" id="blot" onchange="updateBrewStock()">'+opts+'</select></div><div id="bstock" class="hint"></div><div class="toolbar"><button class="btn secondary" onclick="applyRecipeSelect()">调用收藏配方</button><select id="recipePick" class="field" style="flex:1 1 190px;min-width:0;max-width:100%"><option value="">选择配方</option>'+db.recipes.map(r=>'<option value="'+r.id+'">'+esc(r.title)+'</option>').join("")+'</select></div><div class="formrow">'+field("咖啡粉 (g) *","bdose",prior.dose||15,"number")+field("注水量 (g) *","bwater",prior.water||240,"number")+'</div><div class="formrow">'+field("水温 °C","btemp",prior.temp||92,"number")+field("总时长 (秒)","bduration",prior.duration||"","number")+'</div><div class="formrow">'+selectField("冲煮方式","bmethod",["V60","Origami","Kalita","聪明杯","爱乐压","法压","冷萃","意式","其他"],prior.method||"V60")+field("研磨设置","bgrind",prior.grind||"")+'</div>'+field("冲煮日期","bdate",prior.date||today(),"date")+'<div class="card timer-card"><div class="eyebrow">BREW TIMER · 冲煮计时</div><div id="timer" class="timer">00:00</div><div class="toolbar" style="justify-content:center"><button class="btn secondary" onclick="toggleTimer()" id="timerBtn">开始计时</button><button class="btn ghost" onclick="resetTimer()">重置</button><button class="btn ghost" onclick="useTimer()">填入时间</button></div><p class="hint">切到其他应用时，计时基于实际时间差计算；页面关闭后计时不会继续保存。</p></div>'+field("实际喝到的风味（与包装标签分开）","bActualFlavors",prior.actualFlavors||"","text","例如柑橘、花香、红茶")+selectField("这杯的评价","brating",["未评价","非常喜欢","不错","需要调整"],prior.rating||"未评价")+area("感官记录与下次调整","bnotes",prior.notes||"")+'<button class="btn full" onclick="saveBrew()">保存完成的冲煮 · 扣减库存</button><p class="hint">配方模板本身不会扣减库存；只有完成的冲煮日志才会扣减。</p>');updateBrewStock()}
 function updateBrewStock(){const l=lot(val("blot"));if($("#bstock"))$("#bstock").textContent=l?"本批次当前剩余 "+fmt(remaining(l.id))+" g · "+restInfo(l).label:""}
 function applyRecipeSelect(){const r=db.recipes.find(x=>x.id===val("recipePick"));if(!r){toast("请先选择配方");return}$("#bdose").value=r.dose||15;$("#bwater").value=r.water||240;$("#btemp").value=r.temp||92;$("#bmethod").value=r.method||"V60";$("#bgrind").value=r.grind||"";toast("配方参数已填入")}
 function toggleTimer(){if(timerStart){timerElapsed+=Date.now()-timerStart;timerStart=null;clearInterval(timerHandle);$("#timerBtn").textContent="继续计时"}else{timerStart=Date.now();timerHandle=setInterval(drawTimer,250);$("#timerBtn").textContent="暂停"}drawTimer()}
-function drawTimer(){const sec=Math.floor((timerElapsed+(timerStart?Date.now()-timerStart:0))/1000);if($("#timer"))$("#timer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function drawTimer(){const sec=Math.floor((timerElapsed+(timerStart?Date.now()-timerStart:0))/1000);if($("#timer")){$("#timer").classList.toggle("running",!!timerStart)}if($("#timer"))$("#timer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
 function resetTimer(){timerElapsed=0;timerStart=null;clearInterval(timerHandle);drawTimer();$("#timerBtn").textContent="开始计时"}
 function useTimer(){$("#bduration").value=Math.floor((timerElapsed+(timerStart?Date.now()-timerStart:0))/1000);toast("已填入冲煮时长")}
 function stopTimer(){clearInterval(timerHandle);timerStart=null;timerElapsed=0}
 function saveBrew(){const l=lot(val("blot")),dose=Number(val("bdose")),water=Number(val("bwater")),old=db.brews.find(b=>b.id===brewEdit);if(!l||!(dose>0)||!(water>0)){toast("请选择批次并填写有效粉量与水量");return}const available=remaining(l.id)+(old?.lotId===l.id?Number(old.dose):0);if(dose>available+0.00001){toast("库存不足，请先校准重量或更换批次");return}const b={id:old?.id||uid(),lotId:l.id,beanAgeDays:daysSince(l.roastDate,val("bdate")||today()),dose,water,temp:val("btemp"),duration:val("bduration"),method:val("bmethod"),grind:val("bgrind"),date:val("bdate")||today(),rating:val("brating"),actualFlavors:val("bActualFlavors"),notes:val("bnotes"),created:old?.created||new Date().toISOString()};if(old)Object.assign(old,b);else db.brews.push(b);if(l.status==="未开封")l.status="饮用中";save();closeModal();go("brew");toast("已保存冲煮，库存自动扣减 "+fmt(dose)+" g")}
-function viewBrew(id){const b=db.brews.find(x=>x.id===id);if(!b)return;modal("冲煮详情",'<div class="eyebrow">'+dt(b.date)+'</div><h2>'+esc(bean(lot(b.lotId)?.beanId)?.name||"已删除")+'</h2><div class="card"><div class="listline">冲煮时豆龄 <strong>'+( (b.beanAgeDays??daysSince(lot(b.lotId)?.roastDate,b.date))==null?'未知':(b.beanAgeDays??daysSince(lot(b.lotId)?.roastDate,b.date))+' 天')+'</strong></div><div class="listline">粉量 / 水量 <strong>'+fmt(b.dose)+' / '+fmt(b.water)+' g</strong></div><div class="listline">粉水比 <strong>1 : '+(b.water/b.dose).toFixed(1)+'</strong></div><div class="listline">水温 <strong>'+esc(b.temp||"—")+' °C</strong></div><div class="listline">方式 <strong>'+esc(b.method)+'</strong></div><div class="listline">研磨 <strong>'+esc(b.grind||"—")+'</strong></div><div class="listline">总时间 <strong>'+esc(b.duration||"—")+' 秒</strong></div><div class="listline">实际风味 <strong>'+esc(b.actualFlavors||"—")+'</strong></div><div class="listline">评价 <strong>'+esc(b.rating)+'</strong></div></div><p class="break">'+esc(b.notes||"")+'</p><div class="toolbar"><button class="btn" onclick="startBrew(\''+lot(b.lotId)?.beanId+'\',\''+id+'\')">编辑日志</button><button class="btn secondary" onclick="startBrew(\''+lot(b.lotId)?.beanId+'\')">复制再冲</button><button class="btn ghost danger" onclick="deleteBrew(\''+id+'\')">删除日志</button></div>')}
+function viewBrew(id){const b=db.brews.find(x=>x.id===id);if(!b)return;const age=b.beanAgeDays??daysSince(lot(b.lotId)?.roastDate,b.date);modal("冲煮详情",'<div class="eyebrow">'+dt(b.date)+'</div><h2 class="detail-title">'+esc(bean(lot(b.lotId)?.beanId)?.name||"已删除")+'</h2><div class="kv"><div class="hl"><small>粉水比</small><b>1 : '+(b.water/b.dose).toFixed(1)+'</b></div><div class="c2"><small>粉量 / 水量</small><b>'+fmt(b.dose)+' / '+fmt(b.water)+' g</b></div><div class="c1"><small>总时间</small><b>'+esc(b.duration||"—")+' 秒</b></div><div><small>冲煮时豆龄</small><b>'+(age==null?'未知':age+' 天')+'</b></div><div><small>水温</small><b>'+esc(b.temp||"—")+' °C</b></div><div><small>方式</small><b>'+esc(b.method)+'</b></div><div><small>研磨</small><b>'+esc(b.grind||"—")+'</b></div><div class="c3"><small>评价</small><b>'+esc(b.rating)+'</b></div><div class="c4 wide"><small>实际风味</small><b>'+esc(b.actualFlavors||"—")+'</b></div></div>'+(b.notes?'<div class="card"><div class="eyebrow">NOTES</div><p class="break" style="margin:8px 0 0">'+esc(b.notes)+'</p></div>':'')+'<div class="toolbar"><button class="btn" onclick="startBrew(\''+lot(b.lotId)?.beanId+'\',\''+id+'\')">编辑日志</button><button class="btn secondary" onclick="startBrew(\''+lot(b.lotId)?.beanId+'\')">复制再冲</button><button class="btn ghost danger" onclick="deleteBrew(\''+id+'\')">删除日志</button></div>')}
 function deleteBrew(id){if(!confirm("删除日志会恢复该笔粉量到对应库存，确定删除？"))return;db.brews=db.brews.filter(b=>b.id!==id);save();closeModal();go("brew")}
 function editRecipe(id,external=false){const r=db.recipes.find(x=>x.id===id)||{};modal(id?"编辑配方":external?"收藏外部配方":"我的冲煮配方",field("配方名称 *","rt",r.title,"text","例如 V60 三段注水")+selectField("配方类型","rext",["自己的配方","外部收藏"],r.external?"外部收藏":external?"外部收藏":"自己的配方")+field("作者 / 来源名称","rs",r.source)+field("原始链接","ru",r.url,"url","https://")+ '<div class="formrow">'+field("粉量 (g)","rd",r.dose||15,"number")+field("水量 (g)","rw",r.water||240,"number")+'</div><div class="formrow">'+field("水温 °C","rtemp",r.temp||92,"number")+field("研磨设置","rg",r.grind)+'</div>'+selectField("冲煮方式","rm",["V60","Origami","Kalita","聪明杯","爱乐压","法压","冷萃","意式","其他"],r.method||"V60")+area("注水步骤 / 说明","rnotes",r.notes)+'<p class="hint">截图识别功能以后接入。目前可保留原始链接，并手动整理配方数据。</p><button class="btn full" onclick="saveRecipe(\''+(id||"")+'\')">保存配方</button>')}
 function saveRecipe(id){if(!val("rt")){toast("请输入配方名称");return}const r={id:id||uid(),title:val("rt"),external:val("rext")==="外部收藏",source:val("rs"),url:val("ru"),dose:Number(val("rd"))||0,water:Number(val("rw"))||0,temp:val("rtemp"),grind:val("rg"),method:val("rm"),notes:val("rnotes")};if(id)Object.assign(db.recipes.find(x=>x.id===id),r);else db.recipes.push(r);save();closeModal();go(r.external?"library":"brew");toast("配方已保存")}
-function viewRecipe(id){const r=db.recipes.find(x=>x.id===id);if(!r)return;modal(r.title,'<div class="eyebrow">'+esc(r.source||"MY RECIPE")+'</div><div class="card"><div class="listline">冲煮方式 <strong>'+esc(r.method)+'</strong></div><div class="listline">粉量 / 水量 <strong>'+fmt(r.dose)+' / '+fmt(r.water)+' g</strong></div><div class="listline">水温 <strong>'+esc(r.temp||"—")+' °C</strong></div><div class="listline">研磨 <strong>'+esc(r.grind||"—")+'</strong></div></div><p class="break">'+esc(r.notes||"")+'</p>'+(r.url?'<p><a href="'+esc(/^https?:\/\//i.test(r.url)?r.url:"#")+'" target="_blank" rel="noopener noreferrer" class="link">访问原始来源 ↗</a></p>':"")+'<div class="toolbar"><button class="btn" onclick="editRecipe(\''+id+'\')">编辑配方</button><button class="btn ghost danger" onclick="deleteRecipe(\''+id+'\')">删除</button></div>')}
+function viewRecipe(id){const r=db.recipes.find(x=>x.id===id);if(!r)return;modal(r.title,'<div class="eyebrow">'+esc(r.source||"MY RECIPE")+'</div><div class="kv"><div class="hl"><small>粉量 / 水量</small><b>'+fmt(r.dose)+' / '+fmt(r.water)+' g</b></div><div class="c2"><small>冲煮方式</small><b>'+esc(r.method)+'</b></div><div class="c1"><small>水温</small><b>'+esc(r.temp||"—")+' °C</b></div><div class="c3"><small>研磨</small><b>'+esc(r.grind||"—")+'</b></div></div>'+(r.notes?'<div class="card"><div class="eyebrow">STEPS · 注水步骤</div><p class="break" style="margin:8px 0 0">'+esc(r.notes)+'</p></div>':'')+(r.url?'<p><a href="'+esc(/^https?:\/\//i.test(r.url)?r.url:"#")+'" target="_blank" rel="noopener noreferrer" class="link">访问原始来源 ↗</a></p>':"")+'<div class="toolbar"><button class="btn" onclick="editRecipe(\''+id+'\')">编辑配方</button><button class="btn ghost danger" onclick="deleteRecipe(\''+id+'\')">删除</button></div>')}
 function deleteRecipe(id){if(!confirm("确定删除这个配方？"))return;db.recipes=db.recipes.filter(x=>x.id!==id);save();closeModal();render()}
 function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 function exportData(){download("coffee-archive-"+today()+".json",JSON.stringify({format:"coffee-archive",version:1,exported:new Date().toISOString(),...db},null,2),"application/json");toast("JSON 备份已导出")}
@@ -131,7 +328,7 @@ function openSettings(){
  '<details class="card"><summary class="settings-heading">⚙ 高级连接设置</summary><p class="hint">仅首次连接或更换凭证需要调整，口令勿公开。</p>'+field("Worker 地址","apiBaseInput",apiBase,"url","https://your-worker.workers.dev")+
  '<div class="fg"><label>同步口令</label><input class="field" id="apiKeyInput" type="password" placeholder="留空沿用当前口令"></div>'+
  '<label class="mini"><input id="rememberApi" type="checkbox" '+(localStorage.getItem("coffee.api.remember")==="yes"?"checked":"")+' /> 在本设备记住口令（风险高于每次输入）</label>'+
- '<div class="toolbar"><button class="btn secondary" onclick="connectCloud()">保存连接并检查</button><button class="btn ghost" onclick="pullCloud()">从私库读取</button><button class="btn ghost" onclick="pushCloud()">上传本机并覆盖云端</button></div><p id="cloudStatus" class="hint"></p></details><p class="hint" style="text-align:center">Coffee Archive v1.7.2</p>');
+ '<div class="toolbar"><button class="btn secondary" onclick="connectCloud()">保存连接并检查</button><button class="btn ghost" onclick="pullCloud()">从私库读取</button><button class="btn ghost" onclick="pushCloud()">上传本机并覆盖云端</button></div><p id="cloudStatus" class="hint"></p></details><p class="hint" style="text-align:center">Coffee Archive v1.8.0</p>');
  updateSyncUI();
 }
 function apiStatus(t){const el=$("#cloudStatus");if(el)el.textContent=t;toast(t);updateSyncUI()}
@@ -265,14 +462,14 @@ async function recognizeCoffee(){
 }
 
 // App code version is independent of coffee-data.json in the private repository.
-const APP_VERSION="1.7.2";
+const APP_VERSION="1.8.0";
 let updateCheckBusy=false, lastVersionCheck=0;
 function showAppUpdateBanner(){
   if(document.getElementById("appUpdateNotice"))return;
   const el=document.createElement("div");
   el.id="appUpdateNotice";
   el.setAttribute("role","status");
-  el.style.cssText="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:9999;background:#f5f0e4;color:#302b25;border:1px solid #99876c;border-radius:12px;padding:14px;box-shadow:0 5px 24px #0002;font-size:13px";
+  el.style.cssText="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:9999;background:#FFFDF9;color:#28211C;border:0;border-radius:18px;padding:14px;box-shadow:0 5px 24px #0002;font-size:13px";
   el.innerHTML='<strong>发现新版 Coffee Archive</strong><p style="margin:7px 0">请先保存正在编辑的内容，然后更新。咖啡数据和连接配置不会被清除。</p><button type="button" class="btn" onclick="applyAppUpdate()">立即更新</button> <button type="button" class="btn ghost" onclick="document.getElementById(\'appUpdateNotice\').remove()">稍后</button>';
   document.body.appendChild(el);
 }

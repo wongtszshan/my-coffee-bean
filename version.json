@@ -1,5 +1,5 @@
 {
-  "version": "1.7.2",
-  "released": "2026-11-12",
-  "notes": "Replace square home sync card with minimal full-width responsive status row; no changes to coffee data or sync API."
+  "version": "1.8.0",
+  "released": "2026-12-01",
+  "notes": "Visual refresh: colour-block cards, floating nav, new brew/recipe detail tiles. No changes to coffee data, sync or AI logic."
 }
